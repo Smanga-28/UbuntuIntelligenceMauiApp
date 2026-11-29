@@ -4,6 +4,8 @@ using CommunityToolkit.Mvvm.Input;
 using Ubuntu_Intelli_Compass.Services;
 using Ubuntu_Intelli_Compass.Services.Interfaces;
 using Microsoft.Maui.Controls;
+using Ubuntu_Intelli_Compass.Models;
+using SQLite;
 
 
 namespace Ubuntu_Intelli_Compass.ViewModels
@@ -17,7 +19,11 @@ namespace Ubuntu_Intelli_Compass.ViewModels
         private int _userId;
 
         [ObservableProperty]
+        private string createPinValidationMessage = "";
+
+        [ObservableProperty]
         private string  validationMessage = "";
+
         [ObservableProperty]
         private bool hasValidatedMessage;
 
@@ -64,7 +70,63 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
             _pinHasher = pinHasher;
         }
-        
+
+        [RelayCommand]
+        private async Task CreatePinButtonAsync()
+        {
+            Auth auth = new Auth();
+
+            bool isCreated = await CreatePinAsync(auth);
+
+            if (isCreated)
+            {
+                await Shell.Current.GoToAsync("//MainPage");
+            }
+        }
+
+        public async Task<bool> CreatePinAsync(Auth auth)
+        {
+
+            try
+            {
+                string pin = GetPin();
+
+                if (!ValidatePin())
+                {
+                    return false;
+                }
+
+
+                string hashedPin = _pinHasher.Hash(pin);
+
+                auth.UserId = _userId;
+                auth.AuthType = "pin";
+                auth.SecretHash = hashedPin;
+
+                SQLiteAsyncConnection connection = await _ubuntuDatabaseService.GetDbConnectionAsync();
+
+                int rows = await connection.InsertAsync(auth);
+
+                if (rows != 1)
+                {
+                    ValidationMessage = "Your pin could not be saved. Please try again.";
+                    HasValidatedMessage = true;
+                    return false;
+                }
+
+                return true;
+
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                createPinValidationMessage = "Pin Creation error: " + ex.Message;
+                return false;
+            }
+
+
+        }
+
         public string GetPin()
 
         {
@@ -77,10 +139,10 @@ namespace Ubuntu_Intelli_Compass.ViewModels
                 ConfirmPinDigitEntry3 + ConfirmPinDigitEntry4 + ConfirmPinDigitEntry5 +
                 ConfirmPinDigitEntry6;
         }
-        [RelayCommand]
-        public void ValidatePin()
+       
+        public bool ValidatePin()
         {
-
+            
             ValidationMessage = $"Recieved User ID: {_userId}";
             HasValidatedMessage = true;
 
@@ -91,7 +153,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
             {
                 ValidationMessage = "please complete all Pin entries";
                 HasValidatedMessage = true;
-                return;
+                return false;
                  
             }
 
@@ -99,12 +161,13 @@ namespace Ubuntu_Intelli_Compass.ViewModels
             {
                 ValidationMessage = "Pin do not match";
                 HasValidatedMessage= true;
-                return;
+                return false;
 
             }
             ValidationMessage = "";
             HasValidatedMessage = false;
-            
+
+            return true;
         }
 
         void IQueryAttributable.ApplyQueryAttributes(IDictionary<string, object> query)

@@ -214,7 +214,7 @@
                             Style="{StaticResource PinBoxStyle}">
                         <Entry Style="{StaticResource PinEntryStyle}"
                                x:Name="ConfirmPinDigitEntry1"
-                               Text="{Binding ConfirmPinDigit1}"
+                               Text="{Binding ConfirmPinDigitEntry1}"
                                TextChanged="OnPinTextChanged"/>
                     </Border>
 
@@ -222,7 +222,7 @@
                             Style="{StaticResource PinBoxStyle}">
                         <Entry Style="{StaticResource PinEntryStyle}"
                                x:Name="ConfirmPinDigitEntry2"
-                               Text="{Binding ConfirmPinDigit2}"
+                               Text="{Binding ConfirmPinDigitEntry2}"
                                TextChanged="OnPinTextChanged"/>
                     </Border>
 
@@ -230,7 +230,7 @@
                             Style="{StaticResource PinBoxStyle}">
                         <Entry Style="{StaticResource PinEntryStyle}"
                                x:Name="ConfirmPinDigitEntry3"
-                               Text="{Binding ConfirmPinDigit3}"
+                               Text="{Binding ConfirmPinDigitEntry3}"
                                TextChanged="OnPinTextChanged"/>
                     </Border>
 
@@ -238,7 +238,7 @@
                             Style="{StaticResource PinBoxStyle}">
                         <Entry Style="{StaticResource PinEntryStyle}"
                                x:Name="ConfirmPinDigitEntry4"
-                               Text="{Binding ConfirmPinDigit4}"
+                               Text="{Binding ConfirmPinDigitEntry4}"
                                TextChanged="OnPinTextChanged"/>
                     </Border>
 
@@ -246,7 +246,7 @@
                             Style="{StaticResource PinBoxStyle}">
                         <Entry Style="{StaticResource PinEntryStyle}"
                                x:Name="ConfirmPinDigitEntry5"
-                               Text="{Binding ConfirmPinDigit5}"
+                               Text="{Binding ConfirmPinDigitEntry5}"
                                TextChanged="OnPinTextChanged"/>
                     </Border>
 
@@ -254,7 +254,7 @@
                             Style="{StaticResource PinBoxStyle}">
                         <Entry Style="{StaticResource PinEntryStyle}"
                                x:Name="ConfirmPinDigitEntry6"
-                               Text="{Binding ConfirmPinDigit6}"
+                               Text="{Binding ConfirmPinDigitEntry6}"
                                TextChanged="OnPinTextChanged"/>
                     </Border>
 
@@ -274,7 +274,7 @@
                 <!-- CREATE PIN BUTTON -->
                 <Button Text="CREATE PIN"
                         FontSize="16"
-                        Command="{Binding ValidatePinCommand}"
+                        Command="{Binding CreatePinButtonCommand}"
                         FontAttributes="Bold"
                         TextColor="#06151B"
                         HeightRequest="58"

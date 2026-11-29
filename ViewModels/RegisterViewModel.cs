@@ -44,8 +44,12 @@ namespace Ubuntu_Intelli_Compass.ViewModels
                 if (await RegisterUserAsync(NewUser))
                 {
                     RegistrationMessage = "Account created successfully!";
+
+                    int registeredUserId = NewUser.UserId;
+
                     NewUser = new User();
-                    await Shell.Current.GoToAsync("//CreatePinPage");
+
+                    await Shell.Current.GoToAsync($"//CreatePinPage?UserId={registeredUserId}");
 
                 }
             }

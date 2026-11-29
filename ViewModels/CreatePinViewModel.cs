@@ -1,12 +1,21 @@
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Ubuntu_Intelli_Compass.Services;
+using Ubuntu_Intelli_Compass.Services.Interfaces;
+using Microsoft.Maui.Controls;
 
 
 namespace Ubuntu_Intelli_Compass.ViewModels
 {
-    public partial class CreatePinViewModel: ObservableObject
+    public partial class CreatePinViewModel: ObservableObject, IQueryAttributable
     {
+        private readonly UbuntuDatabaseService _ubuntuDatabaseService;
+
+        private IPinHasher _pinHasher;
+
+        private int _userId;
+
         [ObservableProperty]
         private string  validationMessage = "";
         [ObservableProperty]
@@ -48,6 +57,13 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
         [ObservableProperty]
         private string confirmPinDigitEntry6 = "";
+
+        public CreatePinViewModel(UbuntuDatabaseService ubuntuDatabaseService, IPinHasher pinHasher)
+        {
+            _ubuntuDatabaseService = ubuntuDatabaseService;
+
+            _pinHasher = pinHasher;
+        }
         
         public string GetPin()
 
@@ -64,6 +80,10 @@ namespace Ubuntu_Intelli_Compass.ViewModels
         [RelayCommand]
         public void ValidatePin()
         {
+
+            ValidationMessage = $"Recieved User ID: {_userId}";
+            HasValidatedMessage = true;
+
             string pin = GetPin();
             string confirmPin = ConfirmPin();
 
@@ -85,6 +105,14 @@ namespace Ubuntu_Intelli_Compass.ViewModels
             ValidationMessage = "";
             HasValidatedMessage = false;
             
+        }
+
+        void IQueryAttributable.ApplyQueryAttributes(IDictionary<string, object> query)
+        {
+            if (query.TryGetValue("UserId", out object value))
+            {
+                _userId = Convert.ToInt32(value);
+            }
         }
     }
 }

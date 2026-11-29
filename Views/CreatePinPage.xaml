@@ -282,9 +282,6 @@
                         Background="{StaticResource CreatePinGradient}"
                         Margin="0,0,0,19"/>
 
-
-
-
             </VerticalStackLayout>
 
         </ScrollView>

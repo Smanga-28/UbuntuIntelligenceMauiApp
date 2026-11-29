@@ -149,6 +149,12 @@ namespace Ubuntu_Intelli_Compass.ViewModels
             string pin = GetPin();
             string confirmPin = ConfirmPin();
 
+            if (!pin.All(char.IsDigit) || !confirmPin.All(char.IsDigit))
+            {
+                ValidationMessage = "All characters must be numbers. Please try again";
+                return false;
+            }
+
             if(pin.Length !=6 || confirmPin.Length != 6)
             {
                 ValidationMessage = "please complete all Pin entries";

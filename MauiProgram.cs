@@ -2,6 +2,7 @@
 using Ubuntu_Intelli_Compass.ViewModels;
 using Ubuntu_Intelli_Compass.Views;
 using Ubuntu_Intelli_Compass.Services;
+using Ubuntu_Intelli_Compass.Services.Interfaces;
 
 namespace Ubuntu_Intelli_Compass
 {
@@ -22,12 +23,18 @@ namespace Ubuntu_Intelli_Compass
     		builder.Logging.AddDebug();
 
 #endif
+            builder.Services.AddSingleton<IPinHasher, PinHasher>();
             builder.Services.AddTransient<PreLoadPage>();
             builder.Services.AddTransient<PreLoadViewModel>();
             builder.Services.AddSingleton<AppShell>();
             builder.Services.AddSingleton<UbuntuDatabaseService>();
             builder.Services.AddTransient<RegisterViewModel>();
             builder.Services.AddTransient<RegisterPage>();
+            builder.Services.AddTransient<CreatePinPage>();
+            builder.Services.AddTransient<CreatePinViewModel>();
+            builder.Services.AddTransient<UserConsentViewModel>();
+            builder.Services.AddTransient<UserConsentPage>();
+            builder.Services.AddTransient<MainPage>();
 
             return builder.Build();
         }

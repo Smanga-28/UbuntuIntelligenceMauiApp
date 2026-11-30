@@ -1,9 +1,6 @@
 
 using System.Text.RegularExpressions;
 using CommunityToolkit.Mvvm.ComponentModel;
-
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-
 using CommunityToolkit.Mvvm.Input;
 using SQLite;
 using Ubuntu_Intelli_Compass.Models;
@@ -47,8 +44,12 @@ namespace Ubuntu_Intelli_Compass.ViewModels
                 if (await RegisterUserAsync(NewUser))
                 {
                     RegistrationMessage = "Account created successfully!";
+
+                    int registeredUserId = NewUser.UserId;
+
                     NewUser = new User();
-                    await Shell.Current.GoToAsync("//CreatePinPage");
+
+                    await Shell.Current.GoToAsync($"//CreatePinPage?UserId={registeredUserId}");
 
                 }
             }

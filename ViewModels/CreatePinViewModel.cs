@@ -80,7 +80,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
             if (isCreated)
             {
-                await Shell.Current.GoToAsync("//MainPage");
+                await Shell.Current.GoToAsync("//UserConsentPage");
             }
         }
 

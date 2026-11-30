@@ -22,6 +22,11 @@
         ContentTemplate="{DataTemplate views:CreatePinPage}"
         Route="CreatePinPage"
         />
+
+    <ShellContent
+        ContentTemplate="{DataTemplate views:UserConsentPage}"
+        Route="UserConsentPage" />
+
     <ShellContent
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />

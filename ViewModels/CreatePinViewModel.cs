@@ -80,7 +80,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
             if (isCreated)
             {
-                await Shell.Current.GoToAsync("//MainPage");
+                await Shell.Current.GoToAsync("//UserConsentPage");
             }
         }
 
@@ -148,6 +148,12 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
             string pin = GetPin();
             string confirmPin = ConfirmPin();
+
+            if (!pin.All(char.IsDigit) || !confirmPin.All(char.IsDigit))
+            {
+                ValidationMessage = "All characters must be numbers. Please try again";
+                return false;
+            }
 
             if(pin.Length !=6 || confirmPin.Length != 6)
             {

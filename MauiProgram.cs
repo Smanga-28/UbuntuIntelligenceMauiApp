@@ -34,6 +34,8 @@ namespace Ubuntu_Intelli_Compass
             builder.Services.AddTransient<CreatePinViewModel>();
             builder.Services.AddTransient<UserConsentViewModel>();
             builder.Services.AddTransient<UserConsentPage>();
+            builder.Services.AddTransient<LoginPage>();
+            builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<MainPage>();
 
             return builder.Build();

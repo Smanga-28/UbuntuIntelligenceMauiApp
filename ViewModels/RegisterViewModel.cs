@@ -139,10 +139,17 @@ namespace Ubuntu_Intelli_Compass.ViewModels
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                 System.Diagnostics.Debug.WriteLine(ex);
                 RegistrationMessage = "Registration error: " + ex.Message;
                 return false;
             }
+        }
+
+        [RelayCommand]
+        private async Task OnLoginClicked()
+        {
+            await Shell.Current.GoToAsync("//LoginPage");
+            return;
         }
 
         private static string NormalizeEmail(string? email)

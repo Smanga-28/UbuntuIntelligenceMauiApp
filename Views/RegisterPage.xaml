@@ -266,7 +266,13 @@
                            FontSize="14"
                            FontAttributes="Bold"
                            TextColor="#00D9D0"
-                           VerticalOptions="Center"/>
+                           VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding LoginClickedCommand}"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                           
+                    
 
                 </HorizontalStackLayout>
 

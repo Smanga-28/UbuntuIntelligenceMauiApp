@@ -145,6 +145,13 @@ namespace Ubuntu_Intelli_Compass.ViewModels
             }
         }
 
+        [RelayCommand]
+        private async Task OnLoginClicked()
+        {
+            await Shell.Current.GoToAsync("//LoginPage");
+            return;
+        }
+
         private static string NormalizeEmail(string? email)
             => email?.Trim().ToLowerInvariant() ?? string.Empty;
 

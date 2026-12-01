@@ -51,7 +51,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
             HasValidationMessage = false;
 
-            // We will insert the consent record into SQLite here.
+            // We will insert the consent record into SQLite here. 
 
             await Shell.Current.DisplayAlert(
                 "Consent Received",

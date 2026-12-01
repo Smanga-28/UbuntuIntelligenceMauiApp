@@ -139,7 +139,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                 System.Diagnostics.Debug.WriteLine(ex);
                 RegistrationMessage = "Registration error: " + ex.Message;
                 return false;
             }

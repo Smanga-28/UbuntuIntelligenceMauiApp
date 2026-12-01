@@ -112,8 +112,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
                 SQLiteAsyncConnection connection =await _ubuntuDatabaseService.GetDbConnectionAsync();
 
-               
-                var existingConsent = await connection.Table<Consent>().Where(u => u.UserID == _userID).FirstOrDefaultAsync();
+            // We will insert the consent record into SQLite here. 
 
                 if (existingConsent == null)
                 {

@@ -16,41 +16,16 @@ public partial class UserConsentPage : ContentPage
 
 	}
 
-
-    private void OnConsentChanged(object sender, CheckedChangedEventArgs e)
-    {
-        if (e.Value)
-        {
-            ConsentValidationLabel.IsVisible = false;
-        }
-    }
-
-    private async void OnAgreeClicked(object sender, EventArgs e)
-    {
-        if (!ConsentCheckBox.IsChecked)
-        {
-            ConsentValidationLabel.IsVisible = true;
-            return;
-        }
-
-        ConsentValidationLabel.IsVisible = false;
-
-        await DisplayAlert(
-            "Consent Received",
-            "Thank you for providing your consent.",
-            "Continue");
-
-        // Connect your consent database insertion and
-        // next-page navigation here.
-    }
-
     private void OnLearnMoreClicked(object sender, EventArgs e)
     {
-        LearnMorePanel.IsVisible = !LearnMorePanel.IsVisible;
+		
+		
+           LearnMorePanel.IsVisible = !LearnMorePanel.IsVisible;
+        
     }
 
     private void OnCloseClicked(object sender, EventArgs e)
     {
-        ConsentCard.IsVisible = false;
+		ConsentCard.IsVisible = false;
     }
 }

@@ -152,7 +152,8 @@
                                           Grid.Column="0"
                                           Color="#00C6D2"
                                           VerticalOptions="Center"
-                                          CheckedChanged="OnConsentChanged"/>
+                                          IsChecked="{Binding IsConsentGiven}"
+                                          />
 
                                 <Label Grid.Column="1"
                                        Text="I consent to Ubuntu Intelli-Compass processing my demo financial data in accordance with POPIA."
@@ -167,15 +168,16 @@
 
                         <!-- VALIDATION MESSAGE -->
                         <Label x:Name="ConsentValidationLabel"
-                               Text="Please provide your consent before continuing."
+                               Text="{Binding ValidationMessage}"
                                FontSize="12"
                                TextColor="#FF7777"
                                HorizontalTextAlignment="Center"
-                               IsVisible="False"
-                               Margin="0,0,0,10"/>
+                               Margin="0,0,0,10"
+                               IsVisible="{Binding HasValidationMessage}"/>
 
                         <!-- AGREE BUTTON -->
                         <Button Text="I Agree &amp; Continue"
+                                Command="{Binding AgreeBtnClickedCommand}"
                                 FontSize="15"
                                 FontAttributes="Bold"
                                 TextColor="#00151D"
@@ -183,7 +185,8 @@
                                 CornerRadius="30"
                                 Background="{StaticResource AgreeButtonGradient}"
                                 Margin="0,0,0,13"
-                                Clicked="OnAgreeClicked"/>
+                                />
+                        
 
                         <!-- LEARN MORE BUTTON -->
                         <Button Style="{StaticResource LearnMoreButtonStyle}"

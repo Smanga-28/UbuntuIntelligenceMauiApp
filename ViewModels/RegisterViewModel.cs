@@ -16,7 +16,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
         [ObservableProperty]
         private User newUser = new();
 
-        // Displays registration feedback.
+        
         [ObservableProperty]
         private string registrationMessage = string.Empty;
 
@@ -29,7 +29,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
             _ubuntuDatabaseService = ubuntuDatabaseService;
         }
 
-        // Called when the user presses SIGN UP.
+        
         [RelayCommand]
         private async Task RegisterAsync()
         {
@@ -45,13 +45,17 @@ namespace Ubuntu_Intelli_Compass.ViewModels
                 {
                     RegistrationMessage = "Account created successfully!";
 
+                    
                     int registeredUserId = NewUser.UserId;
 
-                    NewUser = new User();
+                    
+                    string firstName = NewUser.FirstName;
 
-                    await Shell.Current.GoToAsync($"//CreatePinPage?UserId={registeredUserId}");
-
+                    
+                    await Shell.Current.GoToAsync( $"//CreatePinPage?UserId={registeredUserId}&FirstName={Uri.EscapeDataString(firstName)}");
                 }
+
+            
             }
             finally
             {

@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using SQLite;
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using System.Threading.Tasks;
 using Ubuntu_Intelli_Compass.Models;
 using Ubuntu_Intelli_Compass.Services;
@@ -51,10 +52,11 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
             System.Diagnostics.Debug.WriteLine($"Consent FirstName: {_firstName}");
         }
-
+       
         
         [RelayCommand]
         public async Task AgreeBtnClicked()
+        
         {
             
             if (!IsConsentGiven)
@@ -112,7 +114,6 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
                 SQLiteAsyncConnection connection =await _ubuntuDatabaseService.GetDbConnectionAsync();
 
-                // We will insert the consent record into SQLite here. 
 
                 var existingConsent = await connection.Table<Consent>().Where(u => u.UserID == _userID).FirstOrDefaultAsync();
 
@@ -144,6 +145,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
                 return false;
             }
+            
         }
     }
 }

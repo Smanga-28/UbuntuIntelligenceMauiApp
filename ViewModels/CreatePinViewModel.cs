@@ -108,7 +108,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
             if (isCreated)
             {
                 
-                await Shell.Current.GoToAsync( $"//UserConsentPage?UserId={_userId}&FirstName={Uri.EscapeDataString(_firstName)}");
+                await Shell.Current.GoToAsync( $"//LoginPage?UserId={_userId}&FirstName={Uri.EscapeDataString(_firstName)}");
             }
         }
 
@@ -189,8 +189,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
                 return false;
             }
 
-            if (!pin.All(char.IsDigit) ||
-                !confirmPin.All(char.IsDigit))
+            if (!pin.All(char.IsDigit) ||!confirmPin.All(char.IsDigit))
             {
                 ValidationMessage ="All characters must be numbers. Please try again.";
 

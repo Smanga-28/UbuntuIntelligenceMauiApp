@@ -268,7 +268,7 @@
                            TextColor="#00D9D0"
                            VerticalOptions="Center">
                         <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding LoginClickedCommand}"/>
+                            <TapGestureRecognizer Command="{Binding GoToLoginCommand}"/>
                         </Label.GestureRecognizers>
                     </Label>
                            

@@ -111,30 +111,10 @@
 
 
     <!-- MAIN PAGE GRID -->
-    <Grid RowDefinitions="Auto,*">
+    <Grid RowDefinitions="Auto,*" >
 
 
-        <!-- MINI APP HEADER -->
-        <Grid Grid.Row="0"
-              BackgroundColor="#00151D"
-              Padding="15,0"
-              HeightRequest="36"
-              ColumnDefinitions="*,Auto">
-
-            <Label Grid.Column="0"
-                   Text="Partner Banking Mini-App · 0 MB install"
-                   FontSize="12"
-                   TextColor="#C4D2D7"
-                   VerticalOptions="Center"/>
-
-            <Label Grid.Column="1"
-                   Text="Host Settings"
-                   FontSize="12"
-                   FontAttributes="Bold"
-                   TextColor="#00D9D0"
-                   VerticalOptions="Center"/>
-
-        </Grid>
+       
 
 
         <!-- MAIN CONTENT -->
@@ -220,7 +200,8 @@
 
                         <Entry Grid.Column="1"
                                Placeholder="6-digit PIN or Password"
-                               Text="{Binding Password}"
+                               Text="{Binding LoginCommand}"
+                               
                                IsPassword="{Binding IsPassword}"
                                Keyboard="Numeric"
                                Style="{StaticResource LoginEntryStyle}"/>
@@ -286,34 +267,10 @@
                         Margin="0,0,0,14"/>
 
 
-                <!-- OR -->
-                <Label Text="Or"
-                       FontSize="14"
-                       TextColor="#C4D2D7"
-                       HorizontalTextAlignment="Center"
-                       Margin="0,0,0,14"/>
+                
 
 
-                <!-- BIOMETRICS BUTTON -->
-                <Button Style="{StaticResource BiometricButtonStyle}"
-                        Text="◉   Use Biometrics"
-                        Command="{Binding UseBiometricsCommand}"
-                        Margin="0,0,0,14"/>
-
-
-                <!-- DEMO ACCOUNT BUTTON -->
-                <Button Text="Use demo account (Thabo) →"
-                        FontSize="14"
-                        FontAttributes="Bold"
-                        TextColor="#00D9D0"
-                        BackgroundColor="#07313B"
-                        BorderColor="#155766"
-                        BorderWidth="1"
-                        HeightRequest="48"
-                        CornerRadius="14"
-                        Command="{Binding DemoAccountCommand}"
-                        Margin="0,0,0,20"/>
-
+                
 
                 <!-- CREATE ACCOUNT -->
                 <HorizontalStackLayout
@@ -331,7 +288,7 @@
                             TextColor="#00D9D0"
                             BackgroundColor="Transparent"
                             Padding="0"
-                            Command="{Binding CreateAccountCommand}"
+                            Command="{Binding GoToRegisterCommand}"
                             VerticalOptions="Center"/>
 
                 </HorizontalStackLayout>

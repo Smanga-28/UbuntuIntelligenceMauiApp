@@ -4,6 +4,7 @@ using SQLite;
 using Ubuntu_Intelli_Compass.Models;
 using Ubuntu_Intelli_Compass.Services;
 using Ubuntu_Intelli_Compass.Services.Interfaces;
+using Ubuntu_Intelli_Compass.Views;
 
 namespace Ubuntu_Intelli_Compass.ViewModels;
 
@@ -137,7 +138,7 @@ public partial class LoginViewModel : ObservableObject
         }
         else
         {
-            await Shell.Current.GoToAsync("//MainPage");
+            await Shell.Current.GoToAsync($"{nameof(ConnectAccountPage)}?UserId={user.UserId}&FirstName={Uri.EscapeDataString(user.FirstName)}");
         }
     }
 }

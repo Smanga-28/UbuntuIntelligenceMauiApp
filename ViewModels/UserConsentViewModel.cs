@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Ubuntu_Intelli_Compass.Models;
 using Ubuntu_Intelli_Compass.Services;
+using Ubuntu_Intelli_Compass.Views;
 
 namespace Ubuntu_Intelli_Compass.ViewModels
 {
@@ -53,7 +54,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
         }
 
         [RelayCommand]
-        public async Task AgreeBtnClicked()
+        public async Task AgreeBtnClicked(User user)
         {
             System.Diagnostics.Debug.WriteLine("AgreeBtnClicked fired");
 
@@ -74,7 +75,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
                 await SaveConsentAsync();
 
                 ValidationMessage = "";
-                await Shell.Current.GoToAsync("//MainPage");
+                await Shell.Current.GoToAsync($"{nameof(ConnectAccountPage)}?UserId={user.UserId}&FirstName={Uri.EscapeDataString(user.FirstName)}");
             }
             catch (Exception ex)
             {

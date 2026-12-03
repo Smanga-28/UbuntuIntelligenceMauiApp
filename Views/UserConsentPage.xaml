@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:Ubuntu_Intelli_Compass.ViewModels"
+    x:Class="Ubuntu_Intelli_Compass.Views.UserConsentPage"
+    x:DataType="viewModels:UserConsentViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#00090D">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <!-- Consent panel background -->
+            <LinearGradientBrush x:Key="ConsentPanelGradient"
+                                 StartPoint="0,0"
+                                 EndPoint="0,1">
+                <GradientStop Color="#0B3542"
+                              Offset="0.0"/>
+                <GradientStop Color="#00232D"
+                              Offset="1.0"/>
+            </LinearGradientBrush>
+
+            <!-- Gold agree button -->
+            <LinearGradientBrush x:Key="AgreeButtonGradient"
+                                 StartPoint="0,0"
+                                 EndPoint="0,1">
+                <GradientStop Color="#D8C72C"
+                              Offset="0.0"/>
+                <GradientStop Color="#A77C08"
+                              Offset="1.0"/>
+            </LinearGradientBrush>
+
+            <!-- Learn more button -->
+            <Style x:Key="LearnMoreButtonStyle"
+                   TargetType="Button">
+                <Setter Property="BackgroundColor"
+                        Value="#00313A"/>
+                <Setter Property="BorderColor"
+                        Value="#00C6D2"/>
+                <Setter Property="BorderWidth"
+                        Value="1"/>
+                <Setter Property="TextColor"
+                        Value="#D5E9EC"/>
+                <Setter Property="FontSize"
+                        Value="15"/>
+                <Setter Property="FontAttributes"
+                        Value="Bold"/>
+                <Setter Property="CornerRadius"
+                        Value="28"/>
+                <Setter Property="HeightRequest"
+                        Value="48"/>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="42,*"
+          BackgroundColor="#00090D">
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="1"
+              Padding="18,15"
+              BackgroundColor="#00090D">
+
+            <ScrollView VerticalOptions="Center">
+
+                <!-- CONSENT PANEL -->
+                <Border x:Name="ConsentCard"
+                        Stroke="#00C6D2"
+                        StrokeThickness="1"
+                        Background="{StaticResource ConsentPanelGradient}"
+                        StrokeShape="RoundRectangle 30"
+                        Padding="24,28"
+                        VerticalOptions="Center">
+
+                    <VerticalStackLayout Spacing="0">
+
+                        <!-- CLOSE BUTTON -->
+                        <Grid HeightRequest="28">
+
+                            <Button Text="×"
+                                    FontSize="29"
+                                    TextColor="#A9C4CA"
+                                    BackgroundColor="Transparent"
+                                    Padding="0"
+                                    WidthRequest="35"
+                                    HeightRequest="35"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Start"
+                                    Clicked="OnCloseClicked"/>
+
+                        </Grid>
+
+                        <!-- SHIELD ICON -->
+                        <Border WidthRequest="60"
+                                HeightRequest="60"
+                                Stroke="#008E9A"
+                                StrokeThickness="1"
+                                BackgroundColor="#00313D"
+                                StrokeShape="RoundRectangle 19"
+                                HorizontalOptions="Center"
+                                Margin="0,0,0,18">
+
+                            <Label Text="✓"
+                                   FontSize="32"
+                                   FontAttributes="Bold"
+                                   TextColor="#00D5D5"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+                        <!-- TITLE -->
+                        <Label Text="POPIA – Your Privacy Matters"
+                               FontSize="21"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalTextAlignment="Center"
+                               HorizontalOptions="Center"
+                               Margin="0,0,0,19"/>
+
+                        <!-- FIRST PRIVACY PARAGRAPH -->
+                        <Label Text="In line with the Protection of Personal Information Act (POPIA), we respect your privacy and protect your personal information. Your data will only be used to analyse your finances, provide personalised insights and improve your experience on Ubuntu Intelli-Compass."
+                               FontSize="14"
+                               TextColor="#D0E0E4"
+                               HorizontalTextAlignment="Center"
+                               LineHeight="1.3"
+                               Margin="0,0,0,15"/>
+
+                        <!-- SECOND PRIVACY PARAGRAPH -->
+                        <Label Text="We do not share your information with third parties without your consent, and in this standalone demo your information stays locally on your device."
+                               FontSize="14"
+                               TextColor="#AFC9D0"
+                               HorizontalTextAlignment="Center"
+                               LineHeight="1.3"
+                               Margin="0,0,0,20"/>
+
+                        <!-- CONSENT CHECKBOX -->
+                        <Border Stroke="#155766"
+                                StrokeThickness="1"
+                                BackgroundColor="#07313B"
+                                StrokeShape="RoundRectangle 17"
+                                Padding="12"
+                                Margin="0,0,0,20">
+
+                            <Grid ColumnDefinitions="32,*"
+                                  ColumnSpacing="8">
+
+                                <CheckBox x:Name="ConsentCheckBox"
+                                          Grid.Column="0"
+                                          Color="#00C6D2"
+                                          VerticalOptions="Center"
+                                          IsChecked="{Binding IsConsentGiven}"
+                                          />
+
+                                <Label Grid.Column="1"
+                                       Text="I consent to Ubuntu Intelli-Compass processing my demo financial data in accordance with POPIA."
+                                       FontSize="13"
+                                       TextColor="#E0EAED"
+                                       VerticalOptions="Center"
+                                       LineHeight="1.2"/>
+
+                            </Grid>
+
+                        </Border>
+
+                        <!-- VALIDATION MESSAGE -->
+                        <Label x:Name="ConsentValidationLabel"
+                               Text="{Binding ValidationMessage}"
+                               FontSize="12"
+                               TextColor="#FF7777"
+                               HorizontalTextAlignment="Center"
+                               Margin="0,0,0,10"
+                               IsVisible="{Binding HasValidationMessage}"/>
+
+                        <!-- AGREE BUTTON -->
+                        <Button Text="I Agree &amp; Continue"
+                                Command="{Binding AgreeBtnClickedCommand}"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="#00151D"
+                                HeightRequest="55"
+                                CornerRadius="30"
+                                Background="{StaticResource AgreeButtonGradient}"
+                                Margin="0,0,0,13"
+                                />
+                        
+
+                        <!-- LEARN MORE BUTTON -->
+                        <Button Style="{StaticResource LearnMoreButtonStyle}"
+                                Clicked="OnLearnMoreClicked">
+
+                            <Button.Text>
+                                Learn More     ⌄
+                            </Button.Text>
+
+                        </Button>
+
+                        <!-- EXPANDED PRIVACY INFORMATION -->
+                        <Border x:Name="LearnMorePanel"
+                                IsVisible="False"
+                                Stroke="#155766"
+                                StrokeThickness="1"
+                                BackgroundColor="#052B35"
+                                StrokeShape="RoundRectangle 15"
+                                Padding="14"
+                                Margin="0,12,0,0">
+
+                            <VerticalStackLayout Spacing="9">
+
+                                <Label Text="How we use your information"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="#00D5D5"/>
+
+                                <Label Text="Your demo financial information is used to demonstrate financial analysis, spending insights and personalised features within Ubuntu Intelli-Compass."
+                                       FontSize="13"
+                                       TextColor="#D0E0E4"
+                                       LineHeight="1.3"/>
+
+                                <Label Text="Your consent is voluntary. You may withdraw it, subject to applicable legal requirements and the processing already carried out."
+                                       FontSize="13"
+                                       TextColor="#D0E0E4"
+                                       LineHeight="1.3"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </ScrollView>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

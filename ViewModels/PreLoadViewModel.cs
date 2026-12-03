@@ -41,8 +41,7 @@ public class PreLoadViewModel : INotifyPropertyChanged
         await Task.Delay(800);
         Progress = 0.25;
 
-        // Open (and if needed copy) the database here so that any problem shows
-        // on this screen instead of the first time someone taps SIGN UP.
+       
         StatusText = "Preparing data...";
         try
         {
@@ -68,9 +67,8 @@ public class PreLoadViewModel : INotifyPropertyChanged
         TitleText = "Ready!";
         await Task.Delay(500);
 
-        await Shell.Current.GoToAsync("//RegisterPage");
+        await Shell.Current.GoToAsync("//LoginPage");
     }
 
-    private void OnPropertyChanged(string propertyName)
-        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    private void OnPropertyChanged(string propertyName)=> PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 }

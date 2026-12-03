@@ -177,7 +177,7 @@
 
                         <Entry Grid.Column="1"
                                Placeholder="Email Address"
-                               Text="{Binding Email}"
+                               Text="{Binding Identifier}"
                                Keyboard="Email"
                                Style="{StaticResource LoginEntryStyle}"/>
 
@@ -199,10 +199,8 @@
                                HorizontalOptions="Center"/>
 
                         <Entry Grid.Column="1"
+                               Text="{Binding Pin}"
                                Placeholder="6-digit PIN or Password"
-                               Text="{Binding LoginCommand}"
-                               
-                               IsPassword="{Binding IsPassword}"
                                Keyboard="Numeric"
                                Style="{StaticResource LoginEntryStyle}"/>
 
@@ -213,6 +211,7 @@
                                 BackgroundColor="Transparent"
                                 Padding="0"
                                 Command="{Binding TogglePasswordVisibilityCommand}"
+                                
                                 VerticalOptions="Center"/>
 
                     </Grid>
@@ -254,6 +253,19 @@
 
                 </Grid>
 
+                <Label Text="{Binding ValidationMessage}"
+                       IsVisible="{Binding HasValidationMessage}"
+                       FontSize="13"
+                       TextColor="#FF7777"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,0,0,12"/>
+
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                   IsVisible="{Binding IsLoading}"
+                   Color="#00D9D0"
+                   Margin="0,0,0,10"/>
+
 
                 <!-- LOGIN BUTTON -->
                 <Button Text="LOGIN"
@@ -265,12 +277,9 @@
                         CornerRadius="30"
                         Background="{StaticResource LoginGradient}"
                         Margin="0,0,0,14"/>
-
-
+                
                 
 
-
-                
 
                 <!-- CREATE ACCOUNT -->
                 <HorizontalStackLayout

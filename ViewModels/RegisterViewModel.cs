@@ -112,7 +112,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
                 var existingUser = await connection.Table<User>()
                     .Where(u => u.Email == user.Email)
-                    .FirstOrDefaultAsync();
+                    .FirstOrDefaultAsync(); 
 
                 if (existingUser != null)
                 {

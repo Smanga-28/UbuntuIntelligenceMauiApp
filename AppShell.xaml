@@ -12,8 +12,12 @@
         Title="PreLoad"
         ContentTemplate="{DataTemplate views:PreLoadPage}"
         Route="PreloadPage" />
-
-   <ShellContent
+    
+    <ShellContent
+    ContentTemplate="{DataTemplate views:LoginPage}"
+    Route="LoginPage"
+    />
+    <ShellContent
         Title="Register"
         ContentTemplate="{DataTemplate views:RegisterPage}"
         Route="RegisterPage" />
@@ -22,10 +26,7 @@
         ContentTemplate="{DataTemplate views:CreatePinPage}"
         Route="CreatePinPage"
         />
-    <ShellContent
-        ContentTemplate="{DataTemplate views:LoginPage}"
-        Route="LoginPage"
-        />
+   
 
     <ShellContent
         ContentTemplate="{DataTemplate views:UserConsentPage}"

@@ -24,7 +24,7 @@ namespace Ubuntu_Intelli_Compass.Models
         [Column("granted_at"), NotNull]
         public DateTime GrantedAt { get; set; } = DateTime.UtcNow;
 
-        [Column("withdrawn_at"),NotNull]
-        public DateTime WithdrawnAt { get; set; }= DateTime.UtcNow;
+        [Column("withdrawn_at")]
+        public DateTime? WithdrawnAt { get; set; }= null;
     }
 }

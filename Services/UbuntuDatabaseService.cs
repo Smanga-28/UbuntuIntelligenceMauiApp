@@ -20,8 +20,6 @@ namespace Ubuntu_Intelli_Compass.Services
             if (_connection != null)
                 return _connection;
 
-            // Preload and Register can both ask for the connection at nearly the
-            // same time, so only let one caller set it up.
             await _lock.WaitAsync();
             try
             {
@@ -69,11 +67,9 @@ namespace Ubuntu_Intelli_Compass.Services
 
         private async Task CopyBundledDatabaseAsync()
         {
-            // 1) The database is embedded in the app (see the csproj).
             Stream? inputStream = typeof(UbuntuDatabaseService).Assembly
                 .GetManifestResourceStream(DbFileName);
 
-            // 2) Fallback: the MAUI "Raw" asset folder.
             if (inputStream == null)
             {
                 try

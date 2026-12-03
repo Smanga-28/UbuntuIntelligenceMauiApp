@@ -1,8 +1,6 @@
-﻿
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SQLite;
-using System.Net.NetworkInformation;
 using Ubuntu_Intelli_Compass.Models;
 using Ubuntu_Intelli_Compass.Services;
 using Ubuntu_Intelli_Compass.Services.Interfaces;
@@ -14,90 +12,90 @@ public partial class LoginViewModel : ObservableObject
     private readonly UbuntuDatabaseService _ubuntuDatabaseService;
     private readonly IPinHasher _pinHasher;
 
-    [ObservableProperty]
+    [ObservableProperty] 
+    private string identifier = "";
+
+    [ObservableProperty] 
     private string pin = "";
 
-    [ObservableProperty]
+    [ObservableProperty] 
     private string validationMessage = "";
 
-    [ObservableProperty]
+    [ObservableProperty] 
     private bool hasValidationMessage;
 
     [ObservableProperty]
     private bool isLoading;
 
-    public LoginViewModel( UbuntuDatabaseService ubuntuDatabaseService, IPinHasher pinHasher)
+    [ObservableProperty]
+    private bool isPassword = true;
+
+    [ObservableProperty]
+    private bool keepMeSignedIn;
+
+    
+    partial void OnValidationMessageChanged(string value) => HasValidationMessage = !string.IsNullOrWhiteSpace(value);
+
+    public LoginViewModel(UbuntuDatabaseService ubuntuDatabaseService, IPinHasher pinHasher)
     {
         _ubuntuDatabaseService = ubuntuDatabaseService;
         _pinHasher = pinHasher;
     }
+
     [RelayCommand]
-    public async Task GoToRegister()
-    {
-        await Shell.Current.GoToAsync("//RegisterPage");
-    }
+    private void TogglePasswordVisibility() => IsPassword = !IsPassword;
+
+    [RelayCommand]
+    private async Task ForgotPin() => await Task.CompletedTask; 
+
+    [RelayCommand]
+    private async Task GoToRegister() => await Shell.Current.GoToAsync("//RegisterPage");
 
     [RelayCommand]
     private async Task LoginAsync()
     {
+        System.Diagnostics.Debug.WriteLine("LoginAsync fired");
+
+        if (IsLoading) return;
+
         try
         {
             ValidationMessage = "";
-            HasValidationMessage = false;
 
-           
-            if (string.IsNullOrWhiteSpace(Pin) || Pin.Length != 6 ||!Pin.All(char.IsDigit))
+            string email = (Identifier ?? "").Trim().ToLowerInvariant();   
+
+            if (string.IsNullOrWhiteSpace(email))
             {
-                ShowMessage("Please enter your 6-digit PIN.");
+                ValidationMessage = "Please enter your email address.";
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(Pin) || Pin.Length != 6 || !Pin.All(char.IsDigit))
+            {
+                ValidationMessage = "Please enter your 6-digit PIN.";
                 return;
             }
 
             IsLoading = true;
 
-            
-            SQLiteAsyncConnection connection =await _ubuntuDatabaseService.GetDbConnectionAsync();
+            SQLiteAsyncConnection connection = await _ubuntuDatabaseService.GetDbConnectionAsync();
 
-           
-            var authRecords = await connection.Table<Auth>().Where(a => a.AuthType == "pin").ToListAsync();
-
-            string enteredPinHash = _pinHasher.Hash(Pin);
-
-           
-            Auth matchingAuth = authRecords.FirstOrDefault( a => a.SecretHash == enteredPinHash);
-
-            if (matchingAuth == null)
-            {
-                ShowMessage("Incorrect PIN. Please try again.");
-                return;
-            }
-
-            User user = await connection.Table<User>().Where(u => u.UserId == matchingAuth.UserId).FirstOrDefaultAsync();
+            User? user = await VerifyPinAsync(connection, email, Pin);
 
             if (user == null)
             {
-                ShowMessage("User account not found.");
+                ValidationMessage = "Incorrect credentials. Please try again.";
                 return;
             }
 
-            
-            Consent consent = await connection.Table<Consent>().Where(c => c.UserID == user.UserId &&c.ConsentStatus == "Granted").FirstOrDefaultAsync();
-
-           
             Pin = "";
 
-            
-            if (consent == null)
-            {
-                await Shell.Current.GoToAsync($"UserConsentPage?UserId={user.UserId}&FirstName={Uri.EscapeDataString(user.FirstName)}");
-            }
-            else
-            {
-                await Shell.Current.GoToAsync("//MainPage");
-            }
+            await NavigateAfterLoginAsync(connection, user);
         }
         catch (Exception ex)
         {
-            ShowMessage($"Login failed: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Login error: {ex}");
+            ValidationMessage = $"Login failed: {ex.Message}";
         }
         finally
         {
@@ -105,9 +103,41 @@ public partial class LoginViewModel : ObservableObject
         }
     }
 
-    private void ShowMessage(string message)
+    private async Task<User?> VerifyPinAsync(SQLiteAsyncConnection connection, string email, string pin)
     {
-        ValidationMessage = message;
-        HasValidationMessage = true;
+        User? user = await connection.Table<User>().Where(u => u.Email == email).FirstOrDefaultAsync();
+
+        System.Diagnostics.Debug.WriteLine($"User found: {user != null}");
+        if (user == null) return null;
+
+        Auth? auth = await connection.Table<Auth>().Where(a => a.UserId == user.UserId && a.AuthType == "pin").FirstOrDefaultAsync();
+
+        System.Diagnostics.Debug.WriteLine($"Auth found: {auth != null}");
+        if (auth == null) return null;
+
+        bool ok = _pinHasher.Verify(pin, auth.SecretHash);
+
+        System.Diagnostics.Debug.WriteLine($"PIN verified: {ok}");
+
+        if (!ok) return null;
+
+        auth.LastUsedAt = DateTime.UtcNow;
+        await connection.UpdateAsync(auth);
+
+        return user;
+    }
+
+    private async Task NavigateAfterLoginAsync(SQLiteAsyncConnection connection, User user)
+    {
+        Consent? consent = await connection.Table<Consent>().Where(c => c.UserID == user.UserId && c.ConsentStatus == "granted").FirstOrDefaultAsync();
+
+        if (consent == null)
+        {
+            await Shell.Current.GoToAsync($"//UserConsentPage?UserId={user.UserId}&FirstName={Uri.EscapeDataString(user.FirstName)}");
+        }
+        else
+        {
+            await Shell.Current.GoToAsync("//MainPage");
+        }
     }
 }

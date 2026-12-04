@@ -3,11 +3,42 @@
     x:Class="Ubuntu_Intelli_Compass.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Ubuntu_Intelli_Compass.Views"
     xmlns:local="clr-namespace:Ubuntu_Intelli_Compass"
+    Shell.FlyoutBehavior="Disabled"
     Title="Ubuntu_Intelli_Compass">
 
     <ShellContent
-        Title="Home"
+        Title="PreLoad"
+        ContentTemplate="{DataTemplate views:PreLoadPage}"
+        Route="PreloadPage" />
+    
+    <ShellContent
+    ContentTemplate="{DataTemplate views:LoginPage}"
+    Route="LoginPage"
+    />
+    <ShellContent
+        Title="Register"
+        ContentTemplate="{DataTemplate views:RegisterPage}"
+        Route="RegisterPage" />
+
+    <ShellContent
+        ContentTemplate="{DataTemplate views:CreatePinPage}"
+        Route="CreatePinPage"
+        />
+   
+
+    <ShellContent
+        ContentTemplate="{DataTemplate views:UserConsentPage}"
+        Route="UserConsentPage" />
+
+    <!--
+    <ShellContent
+        ContentTemplate="{DataTemplate views:ConnectAccountPage}"
+        Route="UserConsentPage" />
+
+    -->
+    <ShellContent
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 

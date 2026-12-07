@@ -168,9 +168,11 @@
                                    HorizontalOptions="Center"/>
 
                         <Entry Grid.Column="1"
-               Placeholder="Phone number"
-               Text="{Binding NewUser.PhoneNumber}"
-               Style="{StaticResource InputEntryStyle}"/>
+                                Placeholder="Phone number"
+                                Text="{Binding NewUser.PhoneNumber}"
+                                Style="{StaticResource InputEntryStyle}"
+                                Keyboard="Numeric"
+                                MaxLength="10"/>
 
                     </Grid>
                 </Border>

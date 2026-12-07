@@ -186,33 +186,34 @@
                 </Border>
 
 
+               
                 <!-- PASSWORD / PIN -->
                 <Border Style="{StaticResource LoginInputBorderStyle}"
-                        Margin="0,0,0,13">
+                   Margin="0,0,0,13">
 
                     <Grid ColumnDefinitions="32,*,38">
 
                         <Label Text="♙"
-                               FontSize="21"
-                               TextColor="#42545D"
-                               VerticalOptions="Center"
-                               HorizontalOptions="Center"/>
+               FontSize="21"
+               TextColor="#42545D"
+               VerticalOptions="Center"
+               HorizontalOptions="Center"/>
 
                         <Entry Grid.Column="1"
-                               Text="{Binding Pin}"
-                               Placeholder="6-digit PIN or Password"
-                               Keyboard="Numeric"
-                               Style="{StaticResource LoginEntryStyle}"/>
-
+                         Text="{Binding Pin}"
+                         Placeholder="6-digit PIN or Password"
+                         Keyboard="Numeric"
+                         IsPassword="{Binding IsPassword}"
+                         Style="{StaticResource LoginEntryStyle}"/>
+                        
                         <Button Grid.Column="2"
-                                Text="◎"
-                                FontSize="21"
-                                TextColor="#42545D"
-                                BackgroundColor="Transparent"
-                                Padding="0"
-                                Command="{Binding TogglePasswordVisibilityCommand}"
-                                
-                                VerticalOptions="Center"/>
+                         Text="👁"
+                         FontSize="20"
+                         TextColor="#42545D"
+                         BackgroundColor="Transparent"
+                         Padding="0"
+                         Command="{Binding TogglePasswordVisibilityCommand}"
+                         VerticalOptions="Center"/>
 
                     </Grid>
 

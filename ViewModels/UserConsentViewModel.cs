@@ -54,7 +54,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
         }
 
         [RelayCommand]
-        public async Task AgreeBtnClicked(User user)
+        public async Task AgreeBtnClicked()
         {
             System.Diagnostics.Debug.WriteLine("AgreeBtnClicked fired");
 
@@ -75,7 +75,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
                 await SaveConsentAsync();
 
                 ValidationMessage = "";
-                await Shell.Current.GoToAsync($"{nameof(ConnectAccountPage)}?UserId={user.UserId}&FirstName={Uri.EscapeDataString(user.FirstName)}");
+                await Shell.Current.GoToAsync($"{nameof(ConnectAccountPage)}?UserId={_userID}&FirstName={Uri.EscapeDataString(_firstName)}");
             }
             catch (Exception ex)
             {

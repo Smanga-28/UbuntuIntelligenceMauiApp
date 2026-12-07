@@ -198,28 +198,6 @@
           Background="{StaticResource PageGradient}">
 
 
-        <!-- MINI APP HEADER -->
-        <Grid Grid.Row="0"
-              BackgroundColor="#00151D"
-              Padding="16,0"
-              ColumnDefinitions="*,Auto">
-
-            <Label Grid.Column="0"
-                   Text="Partner Banking Mini-App · 0 MB install"
-                   FontSize="12"
-                   TextColor="#C5D5D9"
-                   VerticalOptions="Center"/>
-
-            <Label Grid.Column="1"
-                   Text="Host Settings"
-                   FontSize="12"
-                   FontAttributes="Bold"
-                   TextColor="#00D9D0"
-                   VerticalOptions="Center"/>
-
-        </Grid>
-
-
         <!-- APP NAVIGATION HEADER -->
         <Grid Grid.Row="1"
               BackgroundColor="#00232D"
@@ -360,7 +338,7 @@
 
 
                 <!-- FNB BANK - SELECTED -->
-                <Border Style="{StaticResource SelectedBankCardStyle}">
+                <Border Style="{StaticResource BankCardStyle}">
 
                     <Grid ColumnDefinitions="44,*,25"
                           ColumnSpacing="10">
@@ -558,26 +536,6 @@
                 <Button Text="⇧   Upload Your CSV"
                         Style="{StaticResource UploadButtonStyle}"
                         Margin="0,0,0,15"/>
-
-
-                <!-- SKIP FOR NOW -->
-                <Button Text="Skip for now"
-                        FontSize="14"
-                        FontAttributes="Bold"
-                        TextColor="#68777D"
-                        BackgroundColor="Transparent"
-                        HorizontalOptions="Center"
-                        HeightRequest="40"
-                        Padding="10,0"/>
-
-
-                <!-- FOOTER INFORMATION -->
-                <Label Text="Continuing without a CSV keeps your balance at R0.00 until you link an account."
-                       FontSize="11"
-                       TextColor="#7B898E"
-                       HorizontalTextAlignment="Center"
-                       Margin="0,5,0,0"/>
-
 
             </VerticalStackLayout>
 

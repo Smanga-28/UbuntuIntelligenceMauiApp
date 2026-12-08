@@ -7,7 +7,7 @@
     x:Class="Ubuntu_Intelli_Compass.Views.LoginPage"
     x:DataType="viewModels:LoginViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="#00151D">
+    BackgroundColor="#000c1e">
 
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -126,23 +126,12 @@
 
 
                 <!-- USER ICON -->
-                <Border
-                    WidthRequest="80"
-                    HeightRequest="80"
-                    Stroke="#00AEB5"
-                    StrokeThickness="2"
-                    BackgroundColor="#00313A"
-                    StrokeShape="RoundRectangle 40"
-                    HorizontalOptions="Center"
-                    Margin="0,7,0,18">
-
-                    <Label Text="♙"
-                           FontSize="43"
-                           TextColor="#00D9D0"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center"/>
-
-                </Border>
+                <Image Source="preloadbackground.png"
+                       HeightRequest="190"
+                       WidthRequest="210"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       Margin="0,7,0,18"/>
 
 
                 <!-- PAGE TITLE -->
@@ -194,15 +183,16 @@
                     <Grid ColumnDefinitions="32,*,38">
 
                         <Label Text="♙"
-               FontSize="21"
-               TextColor="#42545D"
-               VerticalOptions="Center"
-               HorizontalOptions="Center"/>
+                               FontSize="21"
+                               TextColor="#42545D"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center"/>
 
                         <Entry Grid.Column="1"
                          Text="{Binding Pin}"
                          Placeholder="6-digit PIN or Password"
                          Keyboard="Numeric"
+                         MaxLength="6"
                          IsPassword="{Binding IsPassword}"
                          Style="{StaticResource LoginEntryStyle}"/>
                         

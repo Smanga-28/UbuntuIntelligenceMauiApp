@@ -36,6 +36,8 @@ namespace Ubuntu_Intelli_Compass
             builder.Services.AddTransient<UserConsentPage>();
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<ConnectAccountPage>();
+            builder.Services.AddTransient<ConnectAccountViewModel>();
             builder.Services.AddTransient<MainPage>();
 
             return builder.Build();

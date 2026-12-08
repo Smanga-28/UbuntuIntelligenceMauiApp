@@ -22,7 +22,9 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
         private bool _isBusy;
 
-        private int Age = 16;
+        private int minAge = 16;
+
+        private int maxAge = 40;
 
         public RegisterViewModel(UbuntuDatabaseService ubuntuDatabaseService)
         {
@@ -83,7 +85,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
                 if (!ValidateEmail(user.Email))
                 {
-                    RegistrationMessage = "Please enter a valid email address.";
+                    RegistrationMessage = "Please enter a valid email address that contains @gmail.com or @yahoo.com.";
                     return false;
                 }
 
@@ -102,7 +104,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
                 if (!IsUserAtleast16(user.DateOfBirth))
                 {
-                    RegistrationMessage = $"You must be at least {Age} years old to open an account.";
+                    RegistrationMessage = $"You must be at least {minAge} or at most {maxAge} years old to open an account.";
                     return false;
                 }
                 
@@ -112,7 +114,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
 
                 var existingUser = await connection.Table<User>()
                     .Where(u => u.Email == user.Email)
-                    .FirstOrDefaultAsync();
+                    .FirstOrDefaultAsync(); 
 
                 if (existingUser != null)
                 {
@@ -157,24 +159,45 @@ namespace Ubuntu_Intelli_Compass.ViewModels
         private bool IsUserAtleast16(DateTime dateOfBirth) 
         {
             DateTime minimumDateOfBirth = DateTime.Today.AddYears(-16);
-            if(dateOfBirth.Date > minimumDateOfBirth)
+            DateTime maximumDateOfBirth = DateTime.Today.AddYears(40);
+            if(dateOfBirth.Date > minimumDateOfBirth || dateOfBirth.Date > maximumDateOfBirth)
             {
                 return false;
             }
+            
             return true;
         }
 
         private static bool ValidateEmail(string email)
         {
+
+            if (string.IsNullOrWhiteSpace(email))
+                return false;
             try
             {
                 var address = new System.Net.Mail.MailAddress(email);
-                return address.Address == email;
+                
+
+                if (address.Address != email)
+                {
+                    return false;
+                }
+                    
+
+                return IsDomainAllowed(address.Host);
             }
             catch
             {
                 return false;
             }
+        }
+
+        private static bool IsDomainAllowed(string host)
+        {
+            if (host == "gmail.com" || host == "yahoo.com")
+                return true;
+
+            return false;  
         }
     }
 }

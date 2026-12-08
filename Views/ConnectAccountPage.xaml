@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:Ubuntu_Intelli_Compass.ViewModels"
+    x:Class="Ubuntu_Intelli_Compass.Views.ConnectAccountPage"
+    x:DataType="viewModels:LoginViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#EAF1F3">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <!-- PAGE BACKGROUND -->
+            <LinearGradientBrush x:Key="PageGradient"
+                                 StartPoint="0,0"
+                                 EndPoint="0,1">
+
+                <GradientStop Color="#F8FAFB"
+                              Offset="0.0"/>
+
+                <GradientStop Color="#E5EEF0"
+                              Offset="1.0"/>
+
+            </LinearGradientBrush>
+
+
+            <!-- BANK CARD STYLE -->
+            <Style x:Key="BankCardStyle"
+                   TargetType="Border">
+
+                <Setter Property="BackgroundColor"
+                        Value="#FFFFFF"/>
+
+                <Setter Property="Stroke"
+                        Value="#D3DADD"/>
+
+                <Setter Property="StrokeThickness"
+                        Value="1"/>
+
+                <Setter Property="HeightRequest"
+                        Value="70"/>
+
+                <Setter Property="Padding"
+                        Value="14,8"/>
+
+                <Setter Property="Margin"
+                        Value="0,0,0,10"/>
+
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="16"/>
+                    </Setter.Value>
+                </Setter>
+
+            </Style>
+
+
+            <!-- SELECTED BANK CARD STYLE -->
+            <Style x:Key="SelectedBankCardStyle"
+                   TargetType="Border">
+
+                <Setter Property="BackgroundColor"
+                        Value="#DDF8F5"/>
+
+                <Setter Property="Stroke"
+                        Value="#00BDB5"/>
+
+                <Setter Property="StrokeThickness"
+                        Value="2"/>
+
+                <Setter Property="HeightRequest"
+                        Value="72"/>
+
+                <Setter Property="Padding"
+                        Value="14,8"/>
+
+                <Setter Property="Margin"
+                        Value="0,0,0,10"/>
+
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="16"/>
+                    </Setter.Value>
+                </Setter>
+
+            </Style>
+
+
+            <!-- BANK NAME STYLE -->
+            <Style x:Key="BankNameStyle"
+                   TargetType="Label">
+
+                <Setter Property="FontSize"
+                        Value="16"/>
+
+                <Setter Property="FontAttributes"
+                        Value="Bold"/>
+
+                <Setter Property="TextColor"
+                        Value="#12232B"/>
+
+                <Setter Property="VerticalOptions"
+                        Value="Center"/>
+
+            </Style>
+
+
+            <!-- BANK DESCRIPTION STYLE -->
+            <Style x:Key="BankDescriptionStyle"
+                   TargetType="Label">
+
+                <Setter Property="FontSize"
+                        Value="12"/>
+
+                <Setter Property="TextColor"
+                        Value="#78848A"/>
+
+                <Setter Property="VerticalOptions"
+                        Value="Center"/>
+
+            </Style>
+
+
+            <!-- BANK LOGO STYLE -->
+            <Style x:Key="BankLogoStyle"
+                   TargetType="Border">
+
+                <Setter Property="WidthRequest"
+                        Value="40"/>
+
+                <Setter Property="HeightRequest"
+                        Value="40"/>
+
+                <Setter Property="StrokeThickness"
+                        Value="0"/>
+
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="22"/>
+                    </Setter.Value>
+                </Setter>
+
+            </Style>
+
+
+            <!-- GOLD BUTTON GRADIENT -->
+            <LinearGradientBrush x:Key="GoldButtonGradient"
+                                 StartPoint="0,0"
+                                 EndPoint="0,1">
+
+                <GradientStop Color="#FFE84A"
+                              Offset="0.0"/>
+
+                <GradientStop Color="#FFAD00"
+                              Offset="1.0"/>
+
+            </LinearGradientBrush>
+
+
+            <!-- UPLOAD BUTTON STYLE -->
+            <Style x:Key="UploadButtonStyle"
+                   TargetType="Button">
+
+                <Setter Property="BackgroundColor"
+                        Value="#FFFFFF"/>
+
+                <Setter Property="BorderColor"
+                        Value="#008E98"/>
+
+                <Setter Property="BorderWidth"
+                        Value="2"/>
+
+                <Setter Property="TextColor"
+                        Value="#06444B"/>
+
+                <Setter Property="FontSize"
+                        Value="15"/>
+
+                <Setter Property="FontAttributes"
+                        Value="Bold"/>
+
+                <Setter Property="HeightRequest"
+                        Value="53"/>
+
+                <Setter Property="CornerRadius"
+                        Value="29"/>
+
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+
+    <!-- MAIN PAGE -->
+    <Grid RowDefinitions="42,58,*"
+          Background="{StaticResource PageGradient}">
+
+
+        <!-- APP NAVIGATION HEADER -->
+        <Grid Grid.Row="1"
+              BackgroundColor="#00232D"
+              Padding="16,0"
+              ColumnDefinitions="40,42,*,40,32">
+
+            <!-- BACK BUTTON -->
+            <Button Grid.Column="0"
+                    Text="‹"
+                    FontSize="34"
+                    TextColor="White"
+                    BackgroundColor="Transparent"
+                    Padding="0"
+                    VerticalOptions="Center"/>
+
+
+            <!-- COMPASS LOGO -->
+            <Label Grid.Column="1"
+                   Text="🧭"
+                   FontSize="25"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"/>
+
+
+            <!-- APP NAME -->
+            <Label Grid.Column="2"
+                   Text="Ubuntu Intelli-Compass"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   VerticalOptions="Center"/>
+
+
+            <!-- NOTIFICATION ICON -->
+            <Grid Grid.Column="3"
+                  VerticalOptions="Center">
+
+                <Label Text="♧"
+                       FontSize="27"
+                       TextColor="#D8E9EC"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+                <Border WidthRequest="9"
+                        HeightRequest="9"
+                        BackgroundColor="#FFD52D"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 5"
+                        HorizontalOptions="End"
+                        VerticalOptions="Start"
+                        Margin="0,4,5,0"/>
+
+            </Grid>
+
+
+            <!-- MENU BUTTON -->
+            <Button Grid.Column="4"
+                    Text="☰"
+                    FontSize="24"
+                    TextColor="#D8E9EC"
+                    BackgroundColor="Transparent"
+                    Padding="0"
+                    VerticalOptions="Center"/>
+
+        </Grid>
+
+
+        <!-- PAGE CONTENT -->
+        <ScrollView Grid.Row="2">
+
+            <VerticalStackLayout
+                Padding="19,20,19,20"
+                Spacing="0">
+
+
+                <!-- PAGE TITLE -->
+                <Label Text="Connect Your Bank Account"
+                       FontSize="21"
+                       FontAttributes="Bold"
+                       TextColor="#10232B"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,0,0,7"/>
+
+
+                <!-- DESCRIPTION -->
+                <Label Text="Choose your South African bank or upload a bank statement CSV file."
+                       FontSize="14"
+                       TextColor="#59666C"
+                       HorizontalTextAlignment="Center"
+                       LineHeight="1.2"
+                       Margin="0,0,0,19"/>
+
+
+                <!-- ABSA BANK -->
+                <Border Style="{StaticResource BankCardStyle}">
+
+                    <Grid ColumnDefinitions="44,*,25"
+                          ColumnSpacing="10">
+
+                        <Border Grid.Column="0"
+                                Style="{StaticResource BankLogoStyle}"
+                                BackgroundColor="#D62835"
+                                VerticalOptions="Center">
+
+                            <Label Text="AB"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+
+                            <Label Text="ABSA"
+                                   Style="{StaticResource BankNameStyle}"/>
+
+                            <Label Text="Red Banking Demo"
+                                   Style="{StaticResource BankDescriptionStyle}"/>
+
+                        </VerticalStackLayout>
+
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="29"
+                               TextColor="#899397"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- FNB BANK - SELECTED -->
+                <Border Style="{StaticResource BankCardStyle}">
+
+                    <Grid ColumnDefinitions="44,*,25"
+                          ColumnSpacing="10">
+
+                        <Border Grid.Column="0"
+                                Style="{StaticResource BankLogoStyle}"
+                                BackgroundColor="#009B91"
+                                VerticalOptions="Center">
+
+                            <Label Text="FNB"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+
+                            <Label Text="FNB"
+                                   Style="{StaticResource BankNameStyle}"/>
+
+                            <Label Text="eBucks &amp; Cheque Demo"
+                                   Style="{StaticResource BankDescriptionStyle}"/>
+
+                        </VerticalStackLayout>
+
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="29"
+                               TextColor="#008F91"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- STANDARD BANK -->
+                <Border Style="{StaticResource BankCardStyle}">
+
+                    <Grid ColumnDefinitions="44,*,25"
+                          ColumnSpacing="10">
+
+                        <Border Grid.Column="0"
+                                Style="{StaticResource BankLogoStyle}"
+                                BackgroundColor="#2865D9"
+                                VerticalOptions="Center">
+
+                            <Label Text="SB"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+
+                            <Label Text="Standard Bank"
+                                   Style="{StaticResource BankNameStyle}"/>
+
+                            <Label Text="Blue Shield Demo"
+                                   Style="{StaticResource BankDescriptionStyle}"/>
+
+                        </VerticalStackLayout>
+
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="29"
+                               TextColor="#899397"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- NEDBANK -->
+                <Border Style="{StaticResource BankCardStyle}">
+
+                    <Grid ColumnDefinitions="44,*,25"
+                          ColumnSpacing="10">
+
+                        <Border Grid.Column="0"
+                                Style="{StaticResource BankLogoStyle}"
+                                BackgroundColor="#16814C"
+                                VerticalOptions="Center">
+
+                            <Label Text="NB"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+
+                            <Label Text="Nedbank"
+                                   Style="{StaticResource BankNameStyle}"/>
+
+                            <Label Text="Greenbacks Demo"
+                                   Style="{StaticResource BankDescriptionStyle}"/>
+
+                        </VerticalStackLayout>
+
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="29"
+                               TextColor="#899397"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- CAPITEC -->
+                <Border Style="{StaticResource BankCardStyle}">
+
+                    <Grid ColumnDefinitions="44,*,25"
+                          ColumnSpacing="10">
+
+                        <Border Grid.Column="0"
+                                Style="{StaticResource BankLogoStyle}"
+                                BackgroundColor="#0786B8"
+                                VerticalOptions="Center">
+
+                            <Label Text="CP"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+
+                            <Label Text="Capitec"
+                                   Style="{StaticResource BankNameStyle}"/>
+
+                            <Label Text="Global One Demo"
+                                   Style="{StaticResource BankDescriptionStyle}"/>
+
+                        </VerticalStackLayout>
+
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="29"
+                               TextColor="#899397"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- LINK BANK ACCOUNT BUTTON -->
+                <Button Text="Link Bank Account"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="#14232A"
+                        HeightRequest="57"
+                        CornerRadius="30"
+                        Background="{StaticResource GoldButtonGradient}"
+                        Margin="0,10,0,10"/>
+
+
+                <!-- UPLOAD CSV BUTTON -->
+                <Button Text="⇧   Upload Your CSV"
+                        Style="{StaticResource UploadButtonStyle}"
+                        Margin="0,0,0,15"/>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

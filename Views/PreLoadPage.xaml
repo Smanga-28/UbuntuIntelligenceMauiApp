@@ -11,6 +11,8 @@
 
         <Image Source="preloadbackground.png"
                Aspect="AspectFill"
+               WidthRequest="280"
+               HeightRequest="270"
                HorizontalOptions="Fill"
                VerticalOptions="Fill" />
 

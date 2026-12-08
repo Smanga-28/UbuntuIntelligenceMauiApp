@@ -7,7 +7,7 @@
     x:Class="Ubuntu_Intelli_Compass.Views.RegisterPage"
     x:DataType="viewModels:RegisterViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="#00151D">
+    BackgroundColor="#000c1e">
 
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -58,9 +58,9 @@
         <ScrollView Grid.Row="1">
 
             <VerticalStackLayout
-                Padding="30,25,30,35"
+                Padding="30,1,30,35"
                 Spacing="0"
-                Margin="0,95">
+                Margin="0">
 
                 <!-- UBUNTU LOGO -->
                 <HorizontalStackLayout
@@ -68,17 +68,13 @@
                     Spacing="10"
                     Margin="0,0,0,22">
 
-                    <Label Text="✥"
-                           FontSize="39"
-                           TextColor="#FFD52A"
+                    <Image Source="preloadbackground.png"
+                           HeightRequest="180"
+                           WidthRequest="150"
+                           Aspect="AspectFit"
                            VerticalOptions="Center"/>
 
-                    <Label Text="Ubuntu&#10;Intelli-Compass"
-                           FontSize="16"
-                           FontAttributes="Bold"
-                           TextColor="White"
-                           VerticalOptions="Center"/>
-
+                    
                 </HorizontalStackLayout>
 
 

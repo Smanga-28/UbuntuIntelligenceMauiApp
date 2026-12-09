@@ -28,6 +28,7 @@ namespace Ubuntu_Intelli_Compass
             builder.Services.AddTransient<PreLoadViewModel>();
             builder.Services.AddSingleton<AppShell>();
             builder.Services.AddSingleton<UbuntuDatabaseService>();
+            builder.Services.AddSingleton<FilePickerService>();
             builder.Services.AddTransient<RegisterViewModel>();
             builder.Services.AddTransient<RegisterPage>();
             builder.Services.AddTransient<CreatePinPage>();

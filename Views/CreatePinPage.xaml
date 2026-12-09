@@ -8,7 +8,7 @@
     x:Class="Ubuntu_Intelli_Compass.Views.CreatePinPage"
     x:DataType="viewModels:CreatePinViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="#00151D">
+    BackgroundColor="#000c1e">
 
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -92,9 +92,7 @@
 
     <Grid RowDefinitions="Auto,Auto,*">
 
-        <Grid Grid.Row="1">
-            <Image Source="preloadbackground.png" />
-        </Grid>
+        
 
         <!-- MAIN CONTENT -->
         <ScrollView Grid.Row="2">
@@ -104,22 +102,14 @@
                 Spacing="0">
 
                 <!-- LOCK ICON -->
-                <Border
-                    WidthRequest="53"
-                    HeightRequest="53"
-                    Stroke="#167F89"
-                    StrokeThickness="1"
-                    BackgroundColor="#00313C"
-                    StrokeShape="RoundRectangle 16"
-                    HorizontalOptions="Center"
-                    Margin="0,0,0,19">
+                <Image Source="preloadbackground.png"
+                       HeightRequest="200"
+                          WidthRequest="200"
+                          Aspect="AspectFit"
+                          HorizontalOptions="Center"
+                          Margin="0,0,0,19"/>
 
-                    <Label Text="&#x1F512;"
-                           FontSize="27"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center"/>
-
-                </Border>
+                
 
 
                 <!-- PAGE TITLE -->
@@ -131,13 +121,7 @@
                        Margin="0,0,0,13"/>
 
 
-                <!-- DESCRIPTION -->
-                <Label Text="Create a 6-digit PIN to&#10;secure your account."
-                       FontSize="16"
-                       TextColor="#C4D2D7"
-                       HorizontalTextAlignment="Center"
-                       LineHeight="1.2"
-                       Margin="0,0,0,34"/>
+            
 
 
                 <!-- CREATE PIN INPUTS -->

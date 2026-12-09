@@ -7,7 +7,7 @@
     x:Class="Ubuntu_Intelli_Compass.Views.UserConsentPage"
     x:DataType="viewModels:UserConsentViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="#00090D">
+    BackgroundColor="#000c1e">
 
     <ContentPage.Resources>
         <ResourceDictionary>

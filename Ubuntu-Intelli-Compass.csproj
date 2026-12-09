@@ -48,6 +48,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <None Remove="Resources\Images\preloadbackground.png" />
 	  <None Remove="Resources\Raw\UbuntuIntelliCompass.db" />
 	</ItemGroup>
 
@@ -67,6 +68,10 @@
 	<ItemGroup>
 		<!-- Ship the starter database inside the app so it is always available at runtime -->
 		<EmbeddedResource Include="Resources\Raw\UbuntuIntelliCompass.db" LogicalName="UbuntuIntelliCompass.db" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiImage Include="Resources\Images\preloadbackground.png" />
 	</ItemGroup>
 
 	<ItemGroup>

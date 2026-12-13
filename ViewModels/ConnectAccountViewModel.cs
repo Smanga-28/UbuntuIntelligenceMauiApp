@@ -1,36 +1,21 @@
-﻿using System;
+﻿using CommunityToolkit.Mvvm.Input;
+using System;
 using System.Collections.Generic;
 using System.Text;
+using Ubuntu_Intelli_Compass.Services.Interfaces;
 
 namespace Ubuntu_Intelli_Compass.ViewModels
 {
     public class ConnectAccountViewModel
     {
-        private readonly IFilePicker _filePicker;
-        private FilePickerFileType customFileType;
+        private readonly IFilePickerService _filePickerService;
 
-        public ConnectAccountViewModel(IFilePicker filePicker)
+        public ConnectAccountViewModel(IFilePickerService filePickerService)
         {
-            _filePicker = filePicker;
+            _filePickerService = filePickerService;
         }
 
-        public async Task SelectDocument()
-        {
-            var options = new PickOptions
-            {
-                PickerTitle = "Select a CSV file",
-                FileTypes = customFileType
-            };
+        
 
-            var pickedFile = await _filePicker.PickAsync(options);
-
-            if (pickedFile != null)
-            {
-                if (pickedFile.FileName.EndsWith("csv", StringComparison.OrdinalIgnoreCase))
-                {
-                    using var stream = await pickedFile.OpenReadAsync();
-                }
-            }
-        }
     }
 }

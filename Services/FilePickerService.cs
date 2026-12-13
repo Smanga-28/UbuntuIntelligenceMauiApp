@@ -5,24 +5,35 @@ using Ubuntu_Intelli_Compass.Services.Interfaces;
 
 namespace Ubuntu_Intelli_Compass.Services
 {
-    public class FilePickerService : IFilePicker
+    public class FilePickerService : IFilePickerService
     {
-        public async Task<FileResult?> PickAsync(PickOptions? options = null)
+        private static readonly FilePickerFileType CsvFileTypes = new FilePickerFileType(new Dictionary<DevicePlatform, IEnumerable<string>>
+        {
+            { DevicePlatform.Android, new[] {"text/csv", "application/csv"} },
+            { DevicePlatform.iOS, new[] {"public.comma-separated-values-text"} },
+            { DevicePlatform.MacCatalyst, new[] {"public.comma-separated-values-text" } },
+            { DevicePlatform.WinUI, new[] {".csv"} }
+        });
+
+        
+
+        public async Task<FileResult?> PickFileAsync()
         {
             try
             {
-                return await FilePicker.Default.PickAsync(options);
+                PickOptions options = new PickOptions();
+                options.PickerTitle = "Choose CSV file to upload";
+                options.FileTypes = CsvFileTypes;
+
+                FileResult? fileResult = await FilePicker.Default.PickAsync(options);
+
+                return fileResult;
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error picking file: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine(ex);
                 return null;
             }
-        }
-
-        public Task<IEnumerable<FileResult?>> PickMultipleAsync(PickOptions? options = null)
-        {
-            throw new NotImplementedException();
         }
     }
 }

@@ -48,6 +48,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <None Remove="Resources\Images\background.png" />
 	  <None Remove="Resources\Images\preloadbackground.png" />
 	  <None Remove="Resources\Raw\UbuntuIntelliCompass.db" />
 	</ItemGroup>
@@ -71,6 +72,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiImage Include="Resources\Images\background.png" />
 	  <MauiImage Include="Resources\Images\preloadbackground.png" />
 	</ItemGroup>
 

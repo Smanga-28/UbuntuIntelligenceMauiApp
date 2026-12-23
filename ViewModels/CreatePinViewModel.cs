@@ -74,22 +74,22 @@ namespace Ubuntu_Intelli_Compass.ViewModels
         }
 
         
-        public void ApplyQueryAttributes(IDictionary<string, object> query)
-        {
-            if (query.TryGetValue("UserId", out object userId))
+            public void ApplyQueryAttributes(IDictionary<string, object> query)
             {
-                _userId = Convert.ToInt32(userId);
+                if (query.TryGetValue("UserId", out object userId))
+                {
+                    _userId = Convert.ToInt32(userId);
+                }
+
+                if (query.TryGetValue("FirstName", out object firstName))
+                {
+                    _firstName = firstName?.ToString() ?? "";
+                }
+
+                System.Diagnostics.Debug.WriteLine($"CREATE PIN - Current User ID: {_userId}");
+
+                System.Diagnostics.Debug.WriteLine( $"CREATE PIN - First Name: {_firstName}");
             }
-
-            if (query.TryGetValue("FirstName", out object firstName))
-            {
-                _firstName = firstName?.ToString() ?? "";
-            }
-
-            System.Diagnostics.Debug.WriteLine($"CREATE PIN - Current User ID: {_userId}");
-
-            System.Diagnostics.Debug.WriteLine( $"CREATE PIN - First Name: {_firstName}");
-        }
 
         [RelayCommand]
         private async Task CreatePinButtonAsync()

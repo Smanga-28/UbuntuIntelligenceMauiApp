@@ -34,5 +34,8 @@ namespace Ubuntu_Intelli_Compass.Models
 
         [Column("imported_at"), NotNull]
         public DateTime ImportedAt { get; set; } = DateTime.Now;
+
+        [Column("local_file_path")]
+        public string LocalFilePath { get; set; } = "";
     }
 }

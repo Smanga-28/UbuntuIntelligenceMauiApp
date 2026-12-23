@@ -75,7 +75,7 @@ namespace Ubuntu_Intelli_Compass.ViewModels
                 await SaveConsentAsync();
 
                 ValidationMessage = "";
-                await Shell.Current.GoToAsync($"{nameof(ConnectAccountPage)}?UserId={_userID}&FirstName={Uri.EscapeDataString(_firstName)}");
+                await Shell.Current.GoToAsync($"{nameof(DashboardPage)}?UserId={_userID}&FirstName={Uri.EscapeDataString(_firstName)}");
             }
             catch (Exception ex)
             {

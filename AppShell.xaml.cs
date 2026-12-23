@@ -10,7 +10,7 @@ namespace Ubuntu_Intelli_Compass
             Routing.RegisterRoute("LoginPage", typeof(LoginPage));
             Routing.RegisterRoute("RegisterPage", typeof(RegisterPage));
             Routing.RegisterRoute(nameof(ConnectAccountPage), typeof(ConnectAccountPage));
-
+            Routing.RegisterRoute(nameof(DashboardPage), typeof(DashboardPage));
         }
     }
 }

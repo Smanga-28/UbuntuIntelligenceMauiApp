@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:viewModels="clr-namespace:Ubuntu_Intelli_Compass.ViewModels"
     x:Class="Ubuntu_Intelli_Compass.Views.ConnectAccountPage"
-    x:DataType="viewModels:LoginViewModel"
+    x:DataType="viewModels:ConnectAccountViewModel"
     Shell.NavBarIsVisible="False"
     BackgroundColor="#EAF1F3">
 
@@ -534,6 +534,7 @@
 
                 <!-- UPLOAD CSV BUTTON -->
                 <Button Text="⇧   Upload Your CSV"
+                        Command="{Binding ImportCsvCommand}"
                         Style="{StaticResource UploadButtonStyle}"
                         Margin="0,0,0,15"/>
 

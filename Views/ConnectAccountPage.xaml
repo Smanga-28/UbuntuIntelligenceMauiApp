@@ -537,6 +537,12 @@
                         Command="{Binding ImportCsvCommand}"
                         Style="{StaticResource UploadButtonStyle}"
                         Margin="0,0,0,15"/>
+                
+                <Label Text="{Binding ValidationMessage}"
+                       FontSize="13"
+                       TextColor="#C62828"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,0,0,10"/>  
 
             </VerticalStackLayout>
 

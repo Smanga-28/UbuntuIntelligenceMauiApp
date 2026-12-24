@@ -110,7 +110,7 @@
                                      Spacing="0">
 
                     <!-- GREETING -->
-                    <Label Text="Good evening, Nqobile 👋"
+                    <Label Text="{Binding Greeting}"
                            FontSize="23"
                            FontAttributes="Bold"
                            TextColor="White"/>
@@ -119,6 +119,12 @@
                            FontSize="14"
                            TextColor="#A9BEC5"
                            Margin="0,3,0,18"/>
+
+                    <Label Text="No transactions yet. Tap the + button to upload a CSV."
+                           IsVisible="{Binding IsEmpty}"
+                           FontSize="13"
+                           TextColor="#FFD34E"
+                           Margin="0,0,0,15"/>
 
 
                     <!-- DASHBOARD TABS -->
@@ -181,23 +187,18 @@
 
                             </Grid>
 
-                            <Label Text="R 935.50"
+                            <Label Text="{Binding TotalBalanceText}"
                                    FontSize="34"
                                    FontAttributes="Bold"
                                    TextColor="White"/>
 
                             <Grid ColumnDefinitions="*,Auto">
 
-                                <Label Text="↗ 274 transactions · 4 mos"
+                                <Label Text="{Binding SummaryText}"
                                        FontSize="12"
                                        FontAttributes="Bold"
                                        TextColor="#42D5B1"/>
 
-                                <Label Grid.Column="1"
-                                       Text="✎ Opening bal: R18.12"
-                                       FontSize="11"
-                                       TextColor="#A9BEC5"
-                                       VerticalOptions="Center"/>
 
                             </Grid>
 
@@ -212,7 +213,7 @@
                                     <Label Text="Income"
                                            Style="{StaticResource SecondaryTextStyle}"
                                            HorizontalTextAlignment="Center"/>
-                                    <Label Text="R 24,822.33"
+                                    <Label Text="{Binding IncomeText}"
                                            FontSize="13"
                                            FontAttributes="Bold"
                                            TextColor="#42D5B1"
@@ -224,7 +225,7 @@
                                     <Label Text="Expenses"
                                            Style="{StaticResource SecondaryTextStyle}"
                                            HorizontalTextAlignment="Center"/>
-                                    <Label Text="R 23,904.95"
+                                    <Label Text="{Binding ExpensesText}"
                                            FontSize="13"
                                            FontAttributes="Bold"
                                            TextColor="#FFD34E"
@@ -236,7 +237,7 @@
                                     <Label Text="Net Savings"
                                            Style="{StaticResource SecondaryTextStyle}"
                                            HorizontalTextAlignment="Center"/>
-                                    <Label Text="R 917.38"
+                                    <Label Text="{Binding NetSavingsText}"
                                            FontSize="13"
                                            FontAttributes="Bold"
                                            TextColor="#00D9D0"
@@ -376,7 +377,7 @@
                                     <VerticalStackLayout HorizontalOptions="Center"
                                                          VerticalOptions="Center"
                                                          Spacing="1">
-                                        <Label Text="R 23,905"
+                                        <Label Text="{Binding TotalSpentText}"
                                                FontSize="14"
                                                FontAttributes="Bold"
                                                TextColor="White"
@@ -392,213 +393,31 @@
 
                                 <!-- CATEGORY LEGEND -->
                                 <VerticalStackLayout Grid.Column="1"
-                                                     Spacing="10">
-
-                                    <Grid ColumnDefinitions="Auto,*,Auto">
-                                        <Ellipse Fill="#00D9D0"
-                                                 WidthRequest="9"
-                                                 HeightRequest="9"
-                                                 VerticalOptions="Center"/>
-                                        <Label Grid.Column="1"
-                                               Text="Housing"
-                                               FontSize="12"
-                                               TextColor="#C4D2D7"
-                                               Margin="7,0"/>
-                                        <Label Grid.Column="2"
-                                               Text="0%  R 0"
-                                               FontSize="11"
-                                               TextColor="#DCE9ED"/>
-                                    </Grid>
-
-                                    <Grid ColumnDefinitions="Auto,*,Auto">
-                                        <Ellipse Fill="#FFD12B"
-                                                 WidthRequest="9"
-                                                 HeightRequest="9"
-                                                 VerticalOptions="Center"/>
-                                        <Label Grid.Column="1"
-                                               Text="Transport"
-                                               FontSize="12"
-                                               TextColor="#C4D2D7"
-                                               Margin="7,0"/>
-                                        <Label Grid.Column="2"
-                                               Text="0%  R 0"
-                                               FontSize="11"
-                                               TextColor="#DCE9ED"/>
-                                    </Grid>
-
-                                    <Grid ColumnDefinitions="Auto,*,Auto">
-                                        <Ellipse Fill="#80D8D5"
-                                                 WidthRequest="9"
-                                                 HeightRequest="9"
-                                                 VerticalOptions="Center"/>
-                                        <Label Grid.Column="1"
-                                               Text="Food &amp; Groceries"
-                                               FontSize="12"
-                                               TextColor="#C4D2D7"
-                                               Margin="7,0"/>
-                                        <Label Grid.Column="2"
-                                               Text="0%  R 0"
-                                               FontSize="11"
-                                               TextColor="#DCE9ED"/>
-                                    </Grid>
-
-                                    <Grid ColumnDefinitions="Auto,*,Auto">
-                                        <Ellipse Fill="#B77CCB"
-                                                 WidthRequest="9"
-                                                 HeightRequest="9"
-                                                 VerticalOptions="Center"/>
-                                        <Label Grid.Column="1"
-                                               Text="Lifestyle"
-                                               FontSize="12"
-                                               TextColor="#C4D2D7"
-                                               Margin="7,0"/>
-                                        <Label Grid.Column="2"
-                                               Text="0%  R115"
-                                               FontSize="11"
-                                               TextColor="#DCE9ED"/>
-                                    </Grid>
-
-                                    <Grid ColumnDefinitions="Auto,*,Auto">
-                                        <Ellipse Fill="#7895B5"
-                                                 WidthRequest="9"
-                                                 HeightRequest="9"
-                                                 VerticalOptions="Center"/>
-                                        <Label Grid.Column="1"
-                                               Text="Other"
-                                               FontSize="12"
-                                               TextColor="#C4D2D7"
-                                               Margin="7,0"/>
-                                        <Label Grid.Column="2"
-                                               Text="4%  R960"
-                                               FontSize="11"
-                                               TextColor="#DCE9ED"/>
-                                    </Grid>
-
-                                    <Grid ColumnDefinitions="Auto,*,Auto">
-                                        <Ellipse Fill="#AEBBD0"
-                                                 WidthRequest="9"
-                                                 HeightRequest="9"
-                                                 VerticalOptions="Center"/>
-                                        <Label Grid.Column="1"
-                                               Text="Uncategorized"
-                                               FontSize="12"
-                                               FontAttributes="Bold"
-                                               TextColor="#FFD34E"
-                                               Margin="7,0"/>
-                                        <Label Grid.Column="2"
-                                               Text="R22,829"
-                                               FontSize="11"
-                                               FontAttributes="Bold"
-                                               TextColor="#FFD34E"/>
-                                    </Grid>
-
+                                                     Spacing="10"
+                                                     BindableLayout.ItemsSource="{Binding Categories}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="viewModels:CategoryItem">
+                                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                                <BoxView Color="{Binding DotColor}"
+                                                         WidthRequest="9"
+                                                         HeightRequest="9"
+                                                         CornerRadius="5"
+                                                         VerticalOptions="Center"/>
+                                                <Label Grid.Column="1"
+                                                       Text="{Binding Name}"
+                                                       FontSize="12"
+                                                       TextColor="#C4D2D7"
+                                                       Margin="7,0"/>
+                                                <Label Grid.Column="2"
+                                                       Text="{Binding AmountText}"
+                                                       FontSize="11"
+                                                       TextColor="#DCE9ED"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
                                 </VerticalStackLayout>
 
                             </Grid>
-                        </VerticalStackLayout>
-                    </Border>
-
-
-                    <!-- FINANCIAL JOURNEY -->
-                    <Border Style="{StaticResource DashboardCardStyle}">
-
-                        <VerticalStackLayout Spacing="12">
-
-                            <Grid ColumnDefinitions="*,Auto">
-
-                                <Label Text="Your Financial Journey"
-                                       Style="{StaticResource CardHeadingStyle}"/>
-
-                                <Label Grid.Column="1"
-                                       Text="Milestones  ›"
-                                       FontSize="13"
-                                       FontAttributes="Bold"
-                                       TextColor="#00D9D0"/>
-
-                            </Grid>
-
-                            <Grid ColumnDefinitions="*,*,*">
-
-                                <Border BackgroundColor="#073F49"
-                                        Stroke="#12616B"
-                                        Padding="7,4"
-                                        HorizontalOptions="Start"
-                                        StrokeShape="RoundRectangle 8">
-                                    <Label Text="R17"
-                                           FontSize="12"
-                                           TextColor="#00D9D0"/>
-                                </Border>
-
-                                <Border Grid.Column="1"
-                                        BackgroundColor="#073F49"
-                                        Stroke="#12616B"
-                                        Padding="7,4"
-                                        HorizontalOptions="Center"
-                                        StrokeShape="RoundRectangle 8">
-                                    <Label Text="R531"
-                                           FontSize="12"
-                                           TextColor="#00D9D0"/>
-                                </Border>
-
-                                <Border Grid.Column="2"
-                                        BackgroundColor="#493B14"
-                                        Stroke="#B68C1E"
-                                        Padding="7,4"
-                                        HorizontalOptions="End"
-                                        StrokeShape="RoundRectangle 8">
-                                    <Label Text="R936"
-                                           FontSize="12"
-                                           TextColor="#FFD34E"/>
-                                </Border>
-
-                            </Grid>
-
-                            <!-- SIMPLE JOURNEY GRAPH -->
-                            <Grid HeightRequest="115">
-
-                                <BoxView HeightRequest="2"
-                                         BackgroundColor="#24505A"
-                                         VerticalOptions="End"
-                                         Margin="0,0,0,15"/>
-
-                                <Grid ColumnDefinitions="*,*,*"
-                                      VerticalOptions="End"
-                                      Margin="5,0,5,15">
-
-                                    <Ellipse WidthRequest="11"
-                                             HeightRequest="11"
-                                             Fill="#FFD12B"
-                                             VerticalOptions="End"
-                                             HorizontalOptions="Start"/>
-
-                                    <Ellipse Grid.Column="1"
-                                             WidthRequest="11"
-                                             HeightRequest="11"
-                                             Fill="#FFD12B"
-                                             VerticalOptions="End"
-                                             HorizontalOptions="Center"
-                                             Margin="0,0,0,35"/>
-
-                                    <Ellipse Grid.Column="2"
-                                             WidthRequest="13"
-                                             HeightRequest="13"
-                                             Fill="#42D5B1"
-                                             VerticalOptions="End"
-                                             HorizontalOptions="End"
-                                             Margin="0,0,0,75"/>
-
-                                </Grid>
-
-                                <Label Text="R936"
-                                       FontSize="11"
-                                       FontAttributes="Bold"
-                                       TextColor="#FFD34E"
-                                       HorizontalOptions="End"
-                                       VerticalOptions="Start"
-                                       Margin="0,0,5,0"/>
-
-                            </Grid>
-
                         </VerticalStackLayout>
                     </Border>
 
@@ -625,164 +444,54 @@
                             <Border BackgroundColor="#44370F"
                                     Stroke="#9C7A1B"
                                     Padding="11"
-                                    StrokeShape="RoundRectangle 13">
+                                    StrokeShape="RoundRectangle 13"
+                                    IsVisible="{Binding HasUncategorized}">
 
-                                <Label Text="◇  88 uncategorized — press View All to categorize"
+                                <Label Text="{Binding UncategorizedText}"
                                        FontSize="12"
                                        FontAttributes="Bold"
                                        TextColor="#FFD34E"/>
                             </Border>
 
 
-                            <!-- TRANSACTION 1 -->
-                            <Border BackgroundColor="#092A35"
-                                    Stroke="#647A3B"
-                                    StrokeThickness="1"
-                                    Padding="10"
-                                    StrokeShape="RoundRectangle 15">
-
-                                <Grid ColumnDefinitions="45,*,Auto"
-                                      ColumnSpacing="9">
-
-                                    <Border BackgroundColor="#0B3542"
-                                            Stroke="#24505A"
-                                            StrokeShape="RoundRectangle 12"
-                                            Padding="8">
-                                        <Label Text="▣"
-                                               FontSize="20"
-                                               TextColor="#8BA9C0"
-                                               HorizontalTextAlignment="Center"
-                                               VerticalTextAlignment="Center"/>
-                                    </Border>
-
-                                    <VerticalStackLayout Grid.Column="1"
-                                                         Spacing="3"
-                                                         VerticalOptions="Center">
-
-                                        <Label Text="Banking App Immediate Payme..."
-                                               FontSize="13"
-                                               FontAttributes="Bold"
-                                               TextColor="White"
-                                               LineBreakMode="TailTruncation"/>
-
-                                        <Label Text="Uncategorized · 25 Nov 2026"
-                                               FontSize="11"
-                                               TextColor="#FFD34E"/>
-
-                                    </VerticalStackLayout>
-
-                                    <Label Grid.Column="2"
-                                           Text="- R 100.00"
-                                           FontSize="13"
-                                           FontAttributes="Bold"
-                                           TextColor="White"
-                                           VerticalOptions="Center"/>
-
-                                </Grid>
-                            </Border>
-
-
-                            <!-- TRANSACTION 2 -->
-                            <Border BackgroundColor="#092A35"
-                                    Stroke="#647A3B"
-                                    StrokeThickness="1"
-                                    Padding="10"
-                                    StrokeShape="RoundRectangle 15">
-
-                                <Grid ColumnDefinitions="45,*,Auto"
-                                      ColumnSpacing="9">
-
-                                    <Border BackgroundColor="#0B3542"
-                                            Stroke="#24505A"
-                                            StrokeShape="RoundRectangle 12"
-                                            Padding="8">
-                                        <Label Text="▣"
-                                               FontSize="20"
-                                               TextColor="#8BA9C0"
-                                               HorizontalTextAlignment="Center"
-                                               VerticalTextAlignment="Center"/>
-                                    </Border>
-
-                                    <VerticalStackLayout Grid.Column="1"
-                                                         Spacing="3"
-                                                         VerticalOptions="Center">
-
-                                        <Label Text="Banking App Immediate Payme..."
-                                               FontSize="13"
-                                               FontAttributes="Bold"
-                                               TextColor="White"
-                                               LineBreakMode="TailTruncation"/>
-
-                                        <Label Text="Uncategorized · 24 Nov 2026"
-                                               FontSize="11"
-                                               TextColor="#FFD34E"/>
-
-                                    </VerticalStackLayout>
-
-                                    <Label Grid.Column="2"
-                                           Text="- R 204.00"
-                                           FontSize="13"
-                                           FontAttributes="Bold"
-                                           TextColor="White"
-                                           VerticalOptions="Center"/>
-
-                                </Grid>
-                            </Border>
-
-
-                            <!-- TRANSACTION 3 -->
-                            <Border BackgroundColor="#092A35"
-                                    Stroke="#647A3B"
-                                    StrokeThickness="1"
-                                    Padding="10"
-                                    StrokeShape="RoundRectangle 15">
-
-                                <Grid ColumnDefinitions="45,*,Auto"
-                                      ColumnSpacing="9">
-
-                                    <Border BackgroundColor="#0B3542"
-                                            Stroke="#24505A"
-                                            StrokeShape="RoundRectangle 12"
-                                            Padding="8">
-                                        <Label Text="▣"
-                                               FontSize="20"
-                                               TextColor="#8BA9C0"
-                                               HorizontalTextAlignment="Center"
-                                               VerticalTextAlignment="Center"/>
-                                    </Border>
-
-                                    <VerticalStackLayout Grid.Column="1"
-                                                         Spacing="3"
-                                                         VerticalOptions="Center">
-
-                                        <Label Text="Banking App Voucher Purchase: ..."
-                                               FontSize="13"
-                                               FontAttributes="Bold"
-                                               TextColor="White"
-                                               LineBreakMode="TailTruncation"/>
-
-                                        <Label Text="Uncategorized · 24 Nov 2026"
-                                               FontSize="11"
-                                               TextColor="#FFD34E"/>
-
-                                    </VerticalStackLayout>
-
-                                    <Label Grid.Column="2"
-                                           Text="- R 50.00"
-                                           FontSize="13"
-                                           FontAttributes="Bold"
-                                           TextColor="White"
-                                           VerticalOptions="Center"/>
-
-                                </Grid>
-                            </Border>
+                            <VerticalStackLayout Spacing="10"
+                                                 BindableLayout.ItemsSource="{Binding RecentTransactions}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="viewModels:RecentItem">
+                                        <Border BackgroundColor="#092A35"
+                                                Stroke="#647A3B"
+                                                StrokeThickness="1"
+                                                Padding="10"
+                                                StrokeShape="RoundRectangle 15">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <VerticalStackLayout Spacing="3">
+                                                    <Label Text="{Binding Description}"
+                                                           FontSize="13"
+                                                           FontAttributes="Bold"
+                                                           TextColor="White"
+                                                           LineBreakMode="TailTruncation"/>
+                                                    <Label Text="{Binding SubText}"
+                                                           FontSize="11"
+                                                           TextColor="#C4D2D7"/>
+                                                </VerticalStackLayout>
+                                                <Label Grid.Column="1"
+                                                       Text="{Binding AmountText}"
+                                                       FontSize="13"
+                                                       FontAttributes="Bold"
+                                                       TextColor="White"
+                                                       VerticalOptions="Center"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
 
                         </VerticalStackLayout>
                     </Border>
 
 
                     <!-- FOOTER -->
-                    <Label Text="Prototype with demo data. Not financial advice."
+                    <Label Text="Based on your imported statements. Not financial advice."
                            FontSize="11"
                            TextColor="#8199A2"
                            HorizontalTextAlignment="Center"
@@ -796,6 +505,7 @@
             <!-- FLOATING ACTION BUTTON -->
             <Button Grid.Row="0"
                     Text="+"
+                    Command="{Binding UploadCsvCommand}"
                     FontSize="34"
                     FontAttributes="Bold"
                     TextColor="#06151B"

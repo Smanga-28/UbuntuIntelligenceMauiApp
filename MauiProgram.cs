@@ -28,6 +28,8 @@ namespace Ubuntu_Intelli_Compass
             builder.Services.AddTransient<PreLoadViewModel>();
             builder.Services.AddSingleton<AppShell>();
             builder.Services.AddSingleton<UbuntuDatabaseService>();
+            builder.Services.AddSingleton<IFilePickerService, FilePickerService>();
+            builder.Services.AddSingleton<ICsvImportService, CsvImportService>();
             builder.Services.AddTransient<RegisterViewModel>();
             builder.Services.AddTransient<RegisterPage>();
             builder.Services.AddTransient<CreatePinPage>();
@@ -38,6 +40,8 @@ namespace Ubuntu_Intelli_Compass
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<ConnectAccountPage>();
             builder.Services.AddTransient<ConnectAccountViewModel>();
+            builder.Services.AddTransient<DashboardPage>();
+            builder.Services.AddTransient<DashboardViewModel>();
             builder.Services.AddTransient<MainPage>();
 
             return builder.Build();

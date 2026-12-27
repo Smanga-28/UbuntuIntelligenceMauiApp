@@ -7,6 +7,6 @@ namespace Ubuntu_Intelli_Compass.Services.Interfaces
 {
     public interface ICsvImportService
     {
-        Task<CsvImports> ImportCsvAsync(FileResult? fileResult, int userID, int accountID);
+        Task<CsvImports> ImportCsvAsyncValidation(FileResult? fileResult, int userID, int accountID);
     }
 }

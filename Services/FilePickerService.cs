@@ -1,39 +1,38 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Ubuntu_Intelli_Compass.Services.Interfaces;
+﻿using Ubuntu_Intelli_Compass.Services.Interfaces;
 
 namespace Ubuntu_Intelli_Compass.Services
 {
     public class FilePickerService : IFilePickerService
     {
+        // Android decides which files are selectable by their "MIME type".
+        // CSV files can have several different ones, so we allow all of these.
+        // (The import code still checks that the file name ends in .csv.)
         private static readonly FilePickerFileType CsvFileTypes = new FilePickerFileType(new Dictionary<DevicePlatform, IEnumerable<string>>
         {
-            { DevicePlatform.Android, new[] {"text/csv", "application/csv"} },
-            { DevicePlatform.iOS, new[] {"public.comma-separated-values-text"} },
-            { DevicePlatform.MacCatalyst, new[] {"public.comma-separated-values-text" } },
-            { DevicePlatform.WinUI, new[] {".csv"} }
+            { DevicePlatform.Android, new[]
+                {
+                    "text/csv",
+                    "text/comma-separated-values",
+                    "application/csv",
+                    "application/vnd.ms-excel",
+                    "text/plain",
+                    "application/octet-stream"
+                }
+            },
+            { DevicePlatform.iOS, new[] { "public.comma-separated-values-text" } },
+            { DevicePlatform.MacCatalyst, new[] { "public.comma-separated-values-text" } },
+            { DevicePlatform.WinUI, new[] { ".csv" } }
         });
-
-        
 
         public async Task<FileResult?> PickFileAsync()
         {
-            try
-            {
-                PickOptions options = new PickOptions();
-                options.PickerTitle = "Choose CSV file to upload";
-                options.FileTypes = CsvFileTypes;
+            PickOptions options = new PickOptions();
+            options.PickerTitle = "Choose CSV file to upload";
+            options.FileTypes = CsvFileTypes;
 
-                FileResult? fileResult = await FilePicker.Default.PickAsync(options);
-
-                return fileResult;
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine(ex);
-                return null;
-            }
+            // No try/catch here on purpose: if something goes wrong, the view model
+            // catches it and shows the message on the screen.
+            return await FilePicker.Default.PickAsync(options);
         }
     }
 }
